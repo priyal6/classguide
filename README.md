@@ -39,6 +39,16 @@ Builds up a retry strategy step by step, using a Chuck Norris joke API as the fl
 | --- | --- |
 | `pattern-adapter.py` | Adapting a `SendGridEmailService` to the `NotificationService` interface so `OrderService` can use it unchanged |
 
+### `state/` — the state pattern
+
+| File | What it shows |
+| --- | --- |
+| `without_pattern.py` | A `TransportService` that switches behaviour with `if/elif` chains on a `TransportMode` enum |
+| `transport_mode.py` | The `TransportMode` abstract base class every mode implements |
+| `walk_mode.py`, `bike_mode.py` | Concrete modes, each with its own `eta()` and `directions()` |
+| `transport_Service.py` | A `TransportService` that delegates to its current mode and can swap it with `set_mode()` |
+| `main.py` | Running the service with a `BikeMode` (run from inside `state/`, or with `uv run state/main.py`) |
+
 ### `email_tools/` and `before.py`
 
 A small `EmailService` class and a `before.py` script that uses it alongside some dataclasses (`Stats`, `Address`, ...). The email values in `before.py` are placeholders.
